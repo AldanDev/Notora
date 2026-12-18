@@ -7,7 +7,7 @@ from sqlalchemy import delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import InstrumentedAttribute
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.services.mixins.accessors import RepositoryAccessorMixin
 from notora.v2.services.mixins.executor import SessionExecutorMixin
 
@@ -19,7 +19,7 @@ class M2MSyncMode(StrEnum):
 
 
 @dataclass(slots=True)
-class ManyToManyRelation[ModelType: GenericBaseModel]:
+class ManyToManyRelation[ModelType: MappedModel]:
     payload_field: str
     association_model: type[ModelType]
     left_key: InstrumentedAttribute[Any]
@@ -32,7 +32,7 @@ class ManyToManyRelation[ModelType: GenericBaseModel]:
         return {self.left_key.key: owner_id, self.right_key.key: target_id}
 
 
-class ManyToManySyncMixin[PKType, ModelType: GenericBaseModel](
+class ManyToManySyncMixin[PKType, ModelType: MappedModel](
     SessionExecutorMixin[PKType, ModelType],
     RepositoryAccessorMixin[PKType, ModelType],
 ):

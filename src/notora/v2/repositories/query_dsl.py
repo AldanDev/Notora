@@ -7,23 +7,23 @@ from pydantic import BaseModel, Field, TypeAdapter, field_validator
 from sqlalchemy.orm import InstrumentedAttribute
 from sqlalchemy.sql import ColumnElement
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.params import QueryParams
 from notora.v2.repositories.types import DEFAULT_LIMIT, DefaultLimit, OrderClause
 
 type FilterOperator = Literal['eq', 'ne', 'lt', 'lte', 'gt', 'gte', 'in', 'ilike', 'isnull']
 type SortDirection = Literal['asc', 'desc']
-type FilterResolver[ModelType: GenericBaseModel] = (
+type FilterResolver[ModelType: MappedModel] = (
     InstrumentedAttribute[Any]
     | ColumnElement[Any]
     | Callable[[type[ModelType]], InstrumentedAttribute[Any] | ColumnElement[Any]]
 )
-type SortResolver[ModelType: GenericBaseModel] = (
+type SortResolver[ModelType: MappedModel] = (
     InstrumentedAttribute[Any]
     | ColumnElement[Any]
     | Callable[[type[ModelType]], InstrumentedAttribute[Any] | ColumnElement[Any]]
 )
-type FilterPredicate[ModelType: GenericBaseModel] = Callable[
+type FilterPredicate[ModelType: MappedModel] = Callable[
     [type[ModelType], FilterOperator, Any], ColumnElement[bool]
 ]
 
@@ -81,7 +81,7 @@ class SortToken:
 
 
 @dataclass(frozen=True, slots=True)
-class FilterField[ModelType: GenericBaseModel]:
+class FilterField[ModelType: MappedModel]:
     resolver: FilterResolver[ModelType] | None = None
     predicate: FilterPredicate[ModelType] | None = None
     operators: frozenset[FilterOperator] = DEFAULT_OPERATORS
@@ -89,7 +89,7 @@ class FilterField[ModelType: GenericBaseModel]:
 
 
 @dataclass(frozen=True, slots=True)
-class SortField[ModelType: GenericBaseModel]:
+class SortField[ModelType: MappedModel]:
     resolver: SortResolver[ModelType]
 
 
@@ -136,7 +136,7 @@ def parse_sort_token(raw: str) -> SortToken:
     return SortToken(field=field_name, direction=direction)
 
 
-def resolve_to_column[ModelType: GenericBaseModel](
+def resolve_to_column[ModelType: MappedModel](
     resolver: FilterResolver[ModelType] | SortResolver[ModelType],
     model: type[ModelType],
 ) -> InstrumentedAttribute[Any] | ColumnElement[Any]:
@@ -198,7 +198,7 @@ def apply_filter_operator(
     return handler(column, value)
 
 
-def build_filter_clauses[ModelType: GenericBaseModel](
+def build_filter_clauses[ModelType: MappedModel](
     tokens: Iterable[FilterToken],
     *,
     model: type[ModelType],
@@ -226,7 +226,7 @@ def build_filter_clauses[ModelType: GenericBaseModel](
     return clauses
 
 
-def build_sort_clauses[ModelType: GenericBaseModel](
+def build_sort_clauses[ModelType: MappedModel](
     tokens: Iterable[SortToken],
     *,
     model: type[ModelType],
@@ -246,7 +246,7 @@ def build_sort_clauses[ModelType: GenericBaseModel](
     return clauses
 
 
-def build_query_params[ModelType: GenericBaseModel](
+def build_query_params[ModelType: MappedModel](
     query: QueryInput,
     *,
     model: type[ModelType],
@@ -282,7 +282,7 @@ def build_query_params[ModelType: GenericBaseModel](
     )
 
 
-def make_query_params_dependency[ModelType: GenericBaseModel](
+def make_query_params_dependency[ModelType: MappedModel](
     *,
     model: type[ModelType],
     filter_fields: Mapping[str, FilterField[ModelType]] | None = None,

@@ -73,7 +73,7 @@ lint.select = [
     "B",  # flake8-bugbear
     "TRY",  # tryceratops
     "EM",  # flake8-errmsg
-    "C9",  # mccabe
+    "C90",  # mccabe
     "D",  # pycodestyle
     "F",  # pyflakes
     "Q",  # flake8-quotes

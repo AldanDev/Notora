@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import Select
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.types import (
     DEFAULT_LIMIT,
     DefaultLimit,
@@ -14,7 +14,7 @@ from notora.v2.repositories.types import (
 
 
 @dataclass(slots=True)
-class QueryParams[ModelType: GenericBaseModel]:
+class QueryParams[ModelType: MappedModel]:
     filters: Iterable[FilterSpec[ModelType]] | None = None
     ordering: Iterable[OrderSpec[ModelType]] | None = None
     options: Iterable[OptionSpec[ModelType]] | None = None
@@ -25,7 +25,7 @@ class QueryParams[ModelType: GenericBaseModel]:
 
 
 @dataclass(slots=True)
-class PaginationParams[ModelType: GenericBaseModel]:
+class PaginationParams[ModelType: MappedModel]:
     filters: Iterable[FilterSpec[ModelType]] | None = None
     ordering: Iterable[OrderSpec[ModelType]] | None = None
     options: Iterable[OptionSpec[ModelType]] | None = None

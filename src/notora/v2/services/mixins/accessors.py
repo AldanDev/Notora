@@ -1,10 +1,10 @@
 from typing import cast
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import RepositoryProtocol
 
 
-class RepositoryAccessorMixin[PKType, ModelType: GenericBaseModel]:
+class RepositoryAccessorMixin[PKType, ModelType: MappedModel]:
     repo: RepositoryProtocol[PKType, ModelType]
 
     def _extract_pk(self, entity: ModelType) -> PKType:

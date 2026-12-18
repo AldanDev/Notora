@@ -1,13 +1,13 @@
 from collections.abc import Iterable
 from typing import Protocol, overload
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.schemas.base import BaseResponseSchema
 
 __all__ = ['SerializerMixin', 'SerializerProtocol']
 
 class SerializerProtocol[
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](Protocol):
@@ -45,7 +45,7 @@ class SerializerProtocol[
     ) -> list[SchemaT]: ...
 
 class SerializerMixin[
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ]:

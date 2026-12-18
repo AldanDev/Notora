@@ -1,17 +1,17 @@
 from typing import Any, Protocol
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import RepositoryProtocol
 
 
-class _UpdatedByProvider[PKType, ModelType: GenericBaseModel](Protocol):
+class _UpdatedByProvider[PKType, ModelType: MappedModel](Protocol):
     @property
     def repo(self) -> RepositoryProtocol[PKType, ModelType]: ...
 
     updated_by_attribute: str
 
 
-class UpdatedByServiceMixin[PKType, ModelType: GenericBaseModel]:
+class UpdatedByServiceMixin[PKType, ModelType: MappedModel]:
     updated_by_attribute: str = 'updated_by'
 
     def _apply_updated_by(

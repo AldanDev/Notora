@@ -4,7 +4,7 @@ from typing import Any, overload
 from sqlalchemy import Executable
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.params import PaginationParams
 from notora.v2.repositories.types import FilterSpec, OptionSpec, OrderSpec
 from notora.v2.schemas.base import (
@@ -17,7 +17,7 @@ __all__ = ['PaginationServiceMixin']
 
 class PaginationServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

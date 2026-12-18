@@ -3,7 +3,7 @@ from typing import Any, overload
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import SoftDeleteRepositoryProtocol
 from notora.v2.repositories.types import FilterSpec
 from notora.v2.schemas.base import BaseResponseSchema
@@ -16,7 +16,7 @@ __all__ = ['DeleteServiceMixin', 'SoftDeleteServiceMixin']
 
 class DeleteServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](
@@ -72,7 +72,7 @@ class DeleteServiceMixin[
 
 class SoftDeleteServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

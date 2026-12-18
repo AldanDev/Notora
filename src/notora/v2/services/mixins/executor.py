@@ -8,10 +8,10 @@ from sqlalchemy.sql import Executable
 from sqlalchemy.sql.selectable import TypedReturnsRows
 
 from notora.v2.exceptions.common import AlreadyExistsError, FKNotFoundError, NotFoundError
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 
 
-class SessionExecutorMixin[PKType, ModelType: GenericBaseModel]:
+class SessionExecutorMixin[PKType, ModelType: MappedModel]:
     _unique_violation_errors: ClassVar[dict[str, str]] = {}
     _fk_violation_errors: ClassVar[dict[str, str]] = {}
 

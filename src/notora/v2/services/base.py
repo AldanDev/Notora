@@ -1,4 +1,4 @@
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import RepositoryProtocol, SoftDeleteRepositoryProtocol
 from notora.v2.schemas.base import BaseResponseSchema
 from notora.v2.services.config import ServiceConfig
@@ -13,7 +13,7 @@ from notora.v2.services.mixins.upsert import UpsertServiceMixin
 
 class RepositoryService[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](
@@ -46,7 +46,7 @@ class RepositoryService[
 
 class SoftDeleteRepositoryService[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](
@@ -66,13 +66,13 @@ class SoftDeleteRepositoryService[
 
 type RepositoryServiceD[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
 ] = RepositoryService[PKType, ModelType, DetailSchema, DetailSchema]
 
 
 type SoftDeleteRepositoryServiceD[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
 ] = SoftDeleteRepositoryService[PKType, ModelType, DetailSchema, DetailSchema]

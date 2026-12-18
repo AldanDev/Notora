@@ -1,14 +1,14 @@
 from collections.abc import Iterable
 from typing import Protocol, cast
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.schemas.base import BaseResponseSchema
 
 __all__ = ['SerializerMixin', 'SerializerProtocol']
 
 
 class SerializerProtocol[
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](Protocol):
@@ -29,7 +29,7 @@ class SerializerProtocol[
 
 
 class SerializerMixin[
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ]:

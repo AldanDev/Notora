@@ -1,21 +1,21 @@
 from typing import cast
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import Repository, SoftDeleteRepository
 from notora.v2.repositories.config import RepoConfig
 
 type AnyRepository[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
 ] = Repository[PKType, ModelType] | SoftDeleteRepository[PKType, ModelType]
 
 type RepositoryType[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
 ] = type[Repository[PKType, ModelType]] | type[SoftDeleteRepository[PKType, ModelType]]
 
 
-def build_repository[PKType, ModelType: GenericBaseModel](
+def build_repository[PKType, ModelType: MappedModel](
     model: type[ModelType],
     *,
     config: RepoConfig[ModelType] | None = None,

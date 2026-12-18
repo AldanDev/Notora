@@ -2,10 +2,10 @@ from typing import Any
 
 from pydantic import BaseModel as PydanticModel
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 
 
-class PayloadMixin[ModelType: GenericBaseModel]:
+class PayloadMixin[ModelType: MappedModel]:
     @staticmethod
     def _dump_payload(
         data: PydanticModel | dict[str, Any],

@@ -2,6 +2,25 @@
 
 v2 models are built from small mixins so you only include the fields you need.
 
+## Using an existing SQLAlchemy model
+
+Repositories and services accept classes from your own SQLAlchemy declarative
+base. SQLAlchemy supplies the `__mapper__` attribute required by the
+`notora.v2.models.protocols.MappedModel` protocol. Keep your existing registry,
+metadata and column defaults.
+
+For a model with a primary key named `sku`, set the primary key attribute
+when you construct the repository.
+
+```python
+from notora.v2.repositories import RepoConfig, Repository
+
+products = Repository[str, Product](Product, config=RepoConfig[Product](pk_attribute='sku'))
+```
+
+The protocol checks the mapping at type-checking time. The selected operations
+still need their configured columns, such as `deleted_at` for soft deletion.
+
 ## Core base
 
 - `GenericBaseModel` adds:

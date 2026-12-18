@@ -5,7 +5,7 @@ from sqlalchemy import Select, func, select
 from sqlalchemy.orm import InstrumentedAttribute
 from sqlalchemy.sql.base import ExecutableOption
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.params import QueryParams
 from notora.v2.repositories.types import (
     DEFAULT_LIMIT,
@@ -20,7 +20,7 @@ from notora.v2.repositories.types import (
 )
 
 
-class LoadOptionsMixin[ModelType: GenericBaseModel]:
+class LoadOptionsMixin[ModelType: MappedModel]:
     """Adds ``.options`` support with overridable defaults."""
 
     model: type[ModelType]
@@ -49,7 +49,7 @@ class LoadOptionsMixin[ModelType: GenericBaseModel]:
         return statement
 
 
-class FilterableMixin[ModelType: GenericBaseModel]:
+class FilterableMixin[ModelType: MappedModel]:
     model: type[ModelType]
     default_filters: Sequence[FilterSpec[ModelType]] = ()
 
@@ -81,7 +81,7 @@ class FilterableMixin[ModelType: GenericBaseModel]:
         return statement
 
 
-class OrderableMixin[ModelType: GenericBaseModel]:
+class OrderableMixin[ModelType: MappedModel]:
     model: type[ModelType]
     default_ordering: Sequence[OrderSpec[ModelType]] = ()
     fallback_sort_attribute: str = 'id'
@@ -113,7 +113,7 @@ class OrderableMixin[ModelType: GenericBaseModel]:
         return statement
 
 
-class SelectableMixin[ModelType: GenericBaseModel](LoadOptionsMixin[ModelType]):
+class SelectableMixin[ModelType: MappedModel](LoadOptionsMixin[ModelType]):
     def select(
         self,
         *,
@@ -123,7 +123,7 @@ class SelectableMixin[ModelType: GenericBaseModel](LoadOptionsMixin[ModelType]):
         return self.apply_options(stmt, options)
 
 
-class ListableMixin[ModelType: GenericBaseModel](
+class ListableMixin[ModelType: MappedModel](
     SelectableMixin[ModelType],
     FilterableMixin[ModelType],
     OrderableMixin[ModelType],
@@ -171,7 +171,7 @@ class ListableMixin[ModelType: GenericBaseModel](
         )
 
 
-class PrimaryKeyMixin[PKType, ModelType: GenericBaseModel]:
+class PrimaryKeyMixin[PKType, ModelType: MappedModel]:
     model: type[ModelType]
     pk_attribute: str = 'id'
 
@@ -180,7 +180,7 @@ class PrimaryKeyMixin[PKType, ModelType: GenericBaseModel]:
         return cast(InstrumentedAttribute[PKType], getattr(self.model, self.pk_attribute))
 
 
-class RetrievableMixin[PKType, ModelType: GenericBaseModel](
+class RetrievableMixin[PKType, ModelType: MappedModel](
     PrimaryKeyMixin[PKType, ModelType],
     ListableMixin[ModelType],
 ):
@@ -226,7 +226,7 @@ class RetrievableMixin[PKType, ModelType: GenericBaseModel](
         return stmt.limit(1)
 
 
-class CountableMixin[ModelType: GenericBaseModel](FilterableMixin[ModelType]):
+class CountableMixin[ModelType: MappedModel](FilterableMixin[ModelType]):
     def count(
         self,
         *,

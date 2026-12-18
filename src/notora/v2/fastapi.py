@@ -1,13 +1,13 @@
 from collections.abc import Callable
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.params import PaginationParams
 from notora.v2.schemas.query import PydanticFiltersSchema, PydanticOrderBySchema
 
 __all__ = ['make_list_params_dependency']
 
 
-def make_list_params_dependency[ModelType: GenericBaseModel](
+def make_list_params_dependency[ModelType: MappedModel](
     *,
     model: type[ModelType],
     filters_schema: type[PydanticFiltersSchema[ModelType]],

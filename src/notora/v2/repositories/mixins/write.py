@@ -7,12 +7,12 @@ from sqlalchemy.orm import InstrumentedAttribute
 from sqlalchemy.sql.dml import ReturningInsert
 from sqlalchemy.sql.selectable import TypedReturnsRows
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.mixins.query import FilterableMixin, LoadOptionsMixin, PrimaryKeyMixin
 from notora.v2.repositories.types import FilterClause, FilterSpec, OptionSpec
 
 
-class CreateMixin[ModelType: GenericBaseModel](LoadOptionsMixin[ModelType]):
+class CreateMixin[ModelType: MappedModel](LoadOptionsMixin[ModelType]):
     def create(
         self,
         payload: dict[str, Any],
@@ -32,7 +32,7 @@ class CreateMixin[ModelType: GenericBaseModel](LoadOptionsMixin[ModelType]):
         return self.apply_options(stmt, options)
 
 
-class UpsertMixin[PKType, ModelType: GenericBaseModel](
+class UpsertMixin[PKType, ModelType: MappedModel](
     PrimaryKeyMixin[PKType, ModelType],
     LoadOptionsMixin[ModelType],
     FilterableMixin[ModelType],
@@ -71,7 +71,7 @@ class UpsertMixin[PKType, ModelType: GenericBaseModel](
         return self.apply_options(returning_stmt, options)
 
 
-class CreateOrSkipMixin[ModelType: GenericBaseModel](
+class CreateOrSkipMixin[ModelType: MappedModel](
     LoadOptionsMixin[ModelType],
     FilterableMixin[ModelType],
 ):
@@ -93,7 +93,7 @@ class CreateOrSkipMixin[ModelType: GenericBaseModel](
         return self.apply_options(returning_stmt, options)
 
 
-class UpdateMixin[PKType, ModelType: GenericBaseModel](
+class UpdateMixin[PKType, ModelType: MappedModel](
     PrimaryKeyMixin[PKType, ModelType],
     LoadOptionsMixin[ModelType],
     FilterableMixin[ModelType],
@@ -121,7 +121,7 @@ class UpdateMixin[PKType, ModelType: GenericBaseModel](
         return self.update_by(payload, filters=filters, options=options)
 
 
-class DeleteMixin[PKType, ModelType: GenericBaseModel](
+class DeleteMixin[PKType, ModelType: MappedModel](
     PrimaryKeyMixin[PKType, ModelType],
     LoadOptionsMixin[ModelType],
     FilterableMixin[ModelType],
@@ -147,7 +147,7 @@ class DeleteMixin[PKType, ModelType: GenericBaseModel](
         return self.delete_by(filters=filters, options=options)
 
 
-class SoftDeleteMixin[PKType, ModelType: GenericBaseModel](UpdateMixin[PKType, ModelType]):
+class SoftDeleteMixin[PKType, ModelType: MappedModel](UpdateMixin[PKType, ModelType]):
     deleted_attribute: str = 'deleted_at'
 
     def soft_delete_by(

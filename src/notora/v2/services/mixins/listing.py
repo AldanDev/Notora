@@ -3,7 +3,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.params import QueryParams
 from notora.v2.repositories.types import (
     DEFAULT_LIMIT,
@@ -24,7 +24,7 @@ ListResponse = list
 
 class ListingServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

@@ -3,7 +3,7 @@ from typing import overload
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.types import FilterSpec, OptionSpec, OrderSpec
 from notora.v2.schemas.base import BaseResponseSchema
 from notora.v2.services.mixins.accessors import RepositoryAccessorMixin
@@ -14,7 +14,7 @@ __all__ = ['RetrievalServiceMixin']
 
 class RetrievalServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

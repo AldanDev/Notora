@@ -1,4 +1,4 @@
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.base import SoftDeleteRepository
 from notora.v2.repositories.config import RepoConfig
 from notora.v2.repositories.factory import AnyRepository, RepositoryType, build_repository
@@ -8,7 +8,7 @@ from notora.v2.services.config import ServiceConfig
 
 type AnyService[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ] = (
@@ -18,7 +18,7 @@ type AnyService[
 
 type ServiceType[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ] = (
@@ -29,7 +29,7 @@ type ServiceType[
 
 def build_service[  # ruff: ignore[complex-structure]
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](
@@ -68,7 +68,7 @@ def build_service[  # ruff: ignore[complex-structure]
 
 def build_service_for_repo[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

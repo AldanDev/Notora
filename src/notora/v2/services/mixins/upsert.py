@@ -5,7 +5,7 @@ from pydantic import BaseModel as PydanticModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import InstrumentedAttribute
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.types import FilterSpec, OptionSpec
 from notora.v2.schemas.base import BaseResponseSchema
 from notora.v2.services.mixins.m2m import ManyToManySyncMixin
@@ -18,7 +18,7 @@ __all__ = ['UpsertServiceMixin']
 
 class UpsertServiceMixin[
     PKType,
-    ModelType: GenericBaseModel,
+    ModelType: MappedModel,
     DetailSchema: BaseResponseSchema,
     ListSchema: BaseResponseSchema = DetailSchema,
 ](

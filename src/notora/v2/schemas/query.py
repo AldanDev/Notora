@@ -5,7 +5,7 @@ from typing import Any, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.sql import ColumnElement
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.query_dsl import (
     FilterOperator,
     FilterPredicate,
@@ -26,7 +26,7 @@ __all__ = [
 
 
 @dataclass(frozen=True, slots=True)
-class PydanticFilterField[ModelType: GenericBaseModel]:
+class PydanticFilterField[ModelType: MappedModel]:
     resolver: FilterResolver[ModelType] | None = None
     predicate: FilterPredicate[ModelType] | None = None
     operator: FilterOperator = 'eq'
@@ -56,15 +56,12 @@ class Filter:
 
     def __post_init__(self) -> None:
         if (self.resolver is None) == (self.predicate is None):
-            msg = (
-                'Filter requires exactly one of resolver= or predicate= '
-                '(got both or neither).'
-            )
+            msg = 'Filter requires exactly one of resolver= or predicate= (got both or neither).'
             raise TypeError(msg)
 
 
 @dataclass(frozen=True, slots=True)
-class PydanticSortField[ModelType: GenericBaseModel]:
+class PydanticSortField[ModelType: MappedModel]:
     resolver: SortResolver[ModelType]
 
 
@@ -89,7 +86,7 @@ def _extract_annotated_filters(cls: type[BaseModel]) -> dict[str, Filter]:
     return out
 
 
-class PydanticFiltersSchema[ModelType: GenericBaseModel](BaseModel):
+class PydanticFiltersSchema[ModelType: MappedModel](BaseModel):
     model_config = ConfigDict(from_attributes=True, extra='forbid')
 
     filter_fields: ClassVar[dict[str, PydanticFilterField[Any]]] = {}
@@ -107,8 +104,7 @@ class PydanticFiltersSchema[ModelType: GenericBaseModel](BaseModel):
                 detail = f'Overlapping fields: {", ".join(colliding)}.'
             else:
                 detail = (
-                    f'Annotated fields: {sorted(annotated)}; '
-                    f'filter_fields keys: {sorted(legacy)}.'
+                    f'Annotated fields: {sorted(annotated)}; filter_fields keys: {sorted(legacy)}.'
                 )
             msg = (
                 f'{cls.__name__} mixes legacy `filter_fields` ClassVar and '
@@ -134,7 +130,7 @@ class PydanticFiltersSchema[ModelType: GenericBaseModel](BaseModel):
         return specs
 
 
-class PydanticOrderBySchema[ModelType: GenericBaseModel](BaseModel):
+class PydanticOrderBySchema[ModelType: MappedModel](BaseModel):
     model_config = ConfigDict(from_attributes=True, extra='forbid')
 
     sort_fields: ClassVar[dict[str, PydanticSortField[Any]]] = {}
@@ -153,7 +149,7 @@ class PydanticOrderBySchema[ModelType: GenericBaseModel](BaseModel):
         return [column.desc() if self.direction == 'desc' else column.asc()]
 
 
-def _build_one_filter_spec[ModelType: GenericBaseModel](
+def _build_one_filter_spec[ModelType: MappedModel](
     spec_def: PydanticFilterField[ModelType] | Filter,
     model: type[ModelType],
     value: Any,

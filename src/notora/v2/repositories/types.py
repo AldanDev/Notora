@@ -5,7 +5,7 @@ from sqlalchemy.sql import ColumnElement
 from sqlalchemy.sql.base import ExecutableOption
 from sqlalchemy.sql.expression import UnaryExpression
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 
 
 class _DefaultLimit:
@@ -17,15 +17,15 @@ DEFAULT_LIMIT = _DefaultLimit()
 type DefaultLimit = _DefaultLimit
 
 type FilterClause = ColumnElement[bool]
-type FilterFactory[ModelType: GenericBaseModel] = Callable[[type[ModelType]], FilterClause]
-type FilterSpec[ModelType: GenericBaseModel] = FilterClause | FilterFactory[ModelType]
+type FilterFactory[ModelType: MappedModel] = Callable[[type[ModelType]], FilterClause]
+type FilterSpec[ModelType: MappedModel] = FilterClause | FilterFactory[ModelType]
 
 type OrderClause = ColumnElement[Any] | UnaryExpression[Any]
-type OrderFactory[ModelType: GenericBaseModel] = Callable[[type[ModelType]], OrderClause]
-type OrderSpec[ModelType: GenericBaseModel] = OrderClause | OrderFactory[ModelType]
+type OrderFactory[ModelType: MappedModel] = Callable[[type[ModelType]], OrderClause]
+type OrderSpec[ModelType: MappedModel] = OrderClause | OrderFactory[ModelType]
 
-type OptionFactory[ModelType: GenericBaseModel] = Callable[[type[ModelType]], ExecutableOption]
-type OptionSpec[ModelType: GenericBaseModel] = ExecutableOption | OptionFactory[ModelType]
+type OptionFactory[ModelType: MappedModel] = Callable[[type[ModelType]], ExecutableOption]
+type OptionSpec[ModelType: MappedModel] = ExecutableOption | OptionFactory[ModelType]
 
 
 class SupportsWhere(Protocol):

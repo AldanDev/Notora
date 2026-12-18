@@ -1,12 +1,12 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.types import FilterSpec, OptionSpec, OrderSpec
 
 
 @dataclass(slots=True)
-class RepoConfig[ModelType: GenericBaseModel]:
+class RepoConfig[ModelType: MappedModel]:
     default_limit: int | None = None
     default_options: Sequence[OptionSpec[ModelType]] | None = None
     default_filters: Sequence[FilterSpec[ModelType]] | None = None

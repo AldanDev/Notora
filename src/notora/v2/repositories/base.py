@@ -4,7 +4,7 @@ from typing import Any, Protocol, cast
 from sqlalchemy.orm import InstrumentedAttribute
 from sqlalchemy.sql.selectable import TypedReturnsRows
 
-from notora.v2.models.base import GenericBaseModel
+from notora.v2.models.protocols import MappedModel
 from notora.v2.repositories.config import RepoConfig
 from notora.v2.repositories.mixins import (
     CountableMixin,
@@ -20,7 +20,7 @@ from notora.v2.repositories.params import QueryParams
 from notora.v2.repositories.types import DefaultLimit, FilterSpec, OptionSpec, OrderSpec
 
 
-class Repository[PKType, ModelType: GenericBaseModel](
+class Repository[PKType, ModelType: MappedModel](
     RetrievableMixin[PKType, ModelType],
     CreateMixin[ModelType],
     UpsertMixin[PKType, ModelType],
@@ -51,7 +51,7 @@ class Repository[PKType, ModelType: GenericBaseModel](
             self.pk_attribute = config.pk_attribute
 
 
-class SoftDeleteRepository[PKType, ModelType: GenericBaseModel](
+class SoftDeleteRepository[PKType, ModelType: MappedModel](
     RetrievableMixin[PKType, ModelType],
     CreateMixin[ModelType],
     UpsertMixin[PKType, ModelType],
@@ -93,7 +93,7 @@ class SoftDeleteRepository[PKType, ModelType: GenericBaseModel](
             self.default_filters = (*base_filters, self._soft_delete_filter())
 
 
-class RepositoryProtocol[PKType, ModelType: GenericBaseModel](Protocol):
+class RepositoryProtocol[PKType, ModelType: MappedModel](Protocol):
     model: type[ModelType]
     pk_attribute: str
     default_limit: int
@@ -209,7 +209,7 @@ class RepositoryProtocol[PKType, ModelType: GenericBaseModel](Protocol):
     ) -> TypedReturnsRows[ModelType]: ...
 
 
-class SoftDeleteRepositoryProtocol[PKType, ModelType: GenericBaseModel](
+class SoftDeleteRepositoryProtocol[PKType, ModelType: MappedModel](
     RepositoryProtocol[PKType, ModelType],
     Protocol,
 ):
